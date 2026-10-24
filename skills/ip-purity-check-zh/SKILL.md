@@ -24,6 +24,8 @@ IPure（https://ipure.dev）把 RDAP、BGP 路由表、云厂商 IP 段、DNSBL�
 
 ## 怎么调用
 
+如果环境里有 IPure 的 MCP 工具（`inspect_ip`、`assess_ip_for_use_case`、`compare_egress_ips`），优先用它们：返回精简摘要和 `report_url`，不用自己解析整份 JSON。没有就用下面的 HTTP 接口。
+
 查指定 IP（IPv4 / IPv6 均可）：
 
 ```bash

@@ -15,6 +15,22 @@ They call the free [IPure](https://ipure.dev) API — no key, no sign-up — and
 | [`ip-purity-check`](skills/ip-purity-check/SKILL.md) | English | "Is this proxy clean?", "Can I use this IP for ChatGPT / X sign-up / Netflix / Steam?", "Which of these IPs is best?", pre-flight check of an agent's egress IP |
 | [`ip-purity-check-zh`](skills/ip-purity-check-zh/SKILL.md) | 中文 | 「这个 IP 干不干净」「这个节点能不能登 ChatGPT」「是不是原生 IP / 住宅 IP」「这几个 IP 用哪个」 |
 
+## MCP server
+
+The same checks are available as a hosted MCP server at `https://ipure.dev/mcp` (Streamable HTTP, no key). It exposes three tools:
+
+- `inspect_ip` — score, type, flags, blocklists, top signals, scenarios and unknowns for one IP
+- `assess_ip_for_use_case` — whether one IP fits AI services, social sign-up, streaming, gaming, e-commerce or email
+- `compare_egress_ips` — rank 2-5 candidate IPs, optionally for one use case
+
+The plugin includes `.mcp.json`, so installing it also registers the server. For a manual setup:
+
+```bash
+claude mcp add --transport http ipure https://ipure.dev/mcp
+```
+
+MCP tools return a compact summary plus `report_url`; use the HTTP JSON API when you need every field.
+
 ## Install
 
 **Claude Code — as a plugin**
@@ -97,6 +113,12 @@ An IP check describes IP-level risk from public and partner data at query time. 
 这是给 AI Agent 用的「IP 纯净度检测」技能，支持 Claude Code、Codex CLI 等能读取 `SKILL.md` 的 Agent。它调用免费的 [IPure](https://ipure.dev) 接口（无需 key、无需注册），回答一个问题：**这个 IP 拿去做我要做的事，够不够干净？**
 
 返回 0-100 纯净度评分、住宅 / 机房识别、原生 / 广播判定、代理 / VPN / Tor 判定（已知商业 VPN 给出运营商）、黑名单、滥用与攻击记录，以及 AI 服务、社交平台注册、流媒体、游戏平台、跨境电商、邮件发送六个场景各自的适用性。每一分的扣分依据和数据来源都可追溯，并且每次都会说明「仅凭 IP 无法判断的事」。
+
+也可以走托管的 MCP 服务器 `https://ipure.dev/mcp`（Streamable HTTP），工具为 `inspect_ip`、`assess_ip_for_use_case`、`compare_egress_ips`。插件自带 `.mcp.json`，安装插件即注册；单独加：
+
+```bash
+claude mcp add --transport http ipure https://ipure.dev/mcp
+```
 
 安装（Claude Code）：
 

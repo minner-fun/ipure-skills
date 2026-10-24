@@ -24,6 +24,8 @@ IPure (https://ipure.dev) aggregates RDAP, BGP, cloud provider ranges, DNSBLs, t
 
 ## How to call
 
+If the IPure MCP tools are available (`inspect_ip`, `assess_ip_for_use_case`, `compare_egress_ips`), prefer them: they return a compact summary and `report_url` without making you parse the full JSON. Otherwise use the HTTP API below.
+
 Look up a specific IP (IPv4 or IPv6):
 
 ```bash

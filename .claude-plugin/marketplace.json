@@ -5,14 +5,14 @@
     "url": "https://ipure.dev"
   },
   "metadata": {
-    "description": "Agent skills for checking IP purity and proxy quality with the free IPure API (ipure.dev).",
-    "version": "1.0.0"
+    "description": "Agent skills and a hosted MCP server for checking IP purity and proxy quality with the free IPure API (ipure.dev).",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "ipure",
       "source": "./",
-      "description": "IP purity check for agents: score, proxy / VPN / Tor detection, blocklists and per-scenario suitability via the free IPure API."
+      "description": "IP purity check for agents: score, proxy / VPN / Tor detection, blocklists and per-scenario suitability via the free IPure API. Includes inspect_ip, assess_ip_for_use_case and compare_egress_ips MCP tools."
     }
   ]
 }

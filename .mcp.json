@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ipure": {
+      "type": "http",
+      "url": "https://ipure.dev/mcp"
+    }
+  }
+}
