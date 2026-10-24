@@ -100,6 +100,12 @@ Docs: <https://ipure.dev/en/docs/api> · OpenAPI: <https://ipure.dev/openapi.jso
 
 Every report exists in three shapes and two languages: `/en/ip/{ip}` (web page), `/en/ip/{ip}.json`, `/en/ip/{ip}.txt` — drop `/en` for Chinese. `/api/lookup?ip={ip}&lang=en` is equivalent to the `.json` address.
 
+## Data & guides
+
+- [IP purity data report, Q4 2026](https://ipure.dev/reports/2026-q4) — 56,688 real checks, with method, sample bias and limitations (CC BY 4.0).
+- [Why streaming IPs get "wrong region"](https://ipure.dev/guides/ip-for-streaming) and [what an IP check can say about social sign-up](https://ipure.dev/guides/ip-for-social-accounts).
+- Background concepts: [ASN / CIDR](https://ipure.dev/concepts/asn) and [IP sharing](https://ipure.dev/concepts/ip-sharing).
+
 ## Limits
 
 Free, no API key. 30 requests per minute per client. IPs already in IPure's database return instantly; an IP that is not yet in the database triggers a live lookup, and unverified clients get 5 of those per source IP per day. When that runs out the API returns `403 verification_required` with a `reportUrl` — open it in a browser once and the IP is in the database from then on. Looking up your own egress IP (`/api/lookup` with no `ip`) never needs verification. Please do not bulk-scan ranges.
