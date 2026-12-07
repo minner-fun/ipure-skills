@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.minner-fun/ipure",
+  "title": "IPure IP Purity",
+  "description": "IP purity, proxy/VPN signals, blocklists and per-scenario suitability for agents.",
+  "websiteUrl": "https://ipure.dev",
+  "repository": {
+    "url": "https://github.com/minner-fun/ipure-skills",
+    "source": "github"
+  },
+  "version": "1.1.0",
+  "icons": [
+    {
+      "src": "https://ipure.dev/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["96x96"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ipure.dev/mcp"
+    }
+  ]
+}
