@@ -1,12 +1,12 @@
 ---
 name: ip-purity-check-zh
-description: IP 纯净度检测 —— 用 IP 之前先查它干不干净。返回 0-100 纯净度评分、住宅 / 机房识别、原生 IP 还是广播 IP、代理 / VPN / Tor 判定（已知商业 VPN 会给出运营商）、公开黑名单命中、滥用举报与攻击记录，以及分场景适用性：AI 服务（ChatGPT、Claude、Gemini）、社交平台注册（X、Discord、Telegram）、流媒体、游戏平台、跨境电商、邮件发送。当用户问「这个 IP 干不干净」「这个代理 / 节点能不能用」「是不是原生 IP / 住宅 IP / 机房 IP」「为什么老弹验证码、老被风控」「这几个 IP 哪个好」，或 Agent 在执行对网络环境敏感的任务前需要检查当前出口 IP 时使用。基于免费的 IPure 接口（ipure.dev），无需 API key。
+description: IP 纯净度检测 —— 用 IP 之前先查它干不干净。返回 0-100 纯净度评分、住宅 / 机房识别、原生 IP 还是广播 IP、代理 / VPN / Tor 判定（已知商业 VPN 会给出运营商）、公开黑名单命中、滥用举报与攻击记录，以及分场景适用性：AI 服务（ChatGPT、Claude、Gemini）、社交平台注册（X、Discord、Telegram）、流媒体、游戏平台、跨境电商、邮件发送。当用户问「这个 IP 干不干净」「这个代理 / 节点能不能用」「是不是原生 IP / 住宅 IP / 机房 IP」「为什么老弹验证码、老被风控」「这几个 IP 哪个好」，或 Agent 在执行对网络环境敏感的任务前需要检查当前出口 IP 时使用。基于免费的 IPure 接口（ipure.dev）：已收录报告无需 key，查新 IP 可申请免费 Key。
 license: MIT
 ---
 
 # IP 纯净度检测（IPure）
 
-IPure（https://ipure.dev）把 RDAP、BGP 路由表、云厂商 IP 段、DNSBL、Tor 出口列表与商业风控库汇总成一份可解释的报告：每扣一分都能追溯到具体的判据和数据源。接口免费，无需 key。
+IPure（https://ipure.dev）把 RDAP、BGP 路由表、云厂商 IP 段、DNSBL、Tor 出口列表与商业风控库汇总成一份可解释的报告：每扣一分都能追溯到具体的判据和数据源。已收录报告免费、无需 key；需要查新 IP 或长期检查时，可申请免费 100 次/日 Key：https://ipure.dev/docs/api#request-api-key 。
 
 ## 什么时候用
 
@@ -97,7 +97,7 @@ curl -s "https://ipure.dev/api/lookup?ip=8.8.8.8" | jq '{
 - 每个客户端每分钟 30 次。`429` → 按 `Retry-After` 等待。
 - 库里已有的 IP（近万个，知名地址基本都在）直接返回，不受额外限制。
 - **库里没有的 IP** 会触发实时查询。未经人机验证的客户端每个来源 IP 每天有 5 次，剩余次数见响应头 `x-open-budget-remaining`。
-- `403` 且 `code: "verification_required"` 表示这个额度用完了。响应里带 `reportUrl`：请用户在浏览器打开它，点一下人机验证即可完成检测；之后这个 IP 就进库了，接口可直接返回。
+- `403` 且 `code: "verification_required"` 表示匿名额度用完了。单次查询可让用户打开响应里的 `reportUrl`，点一下人机验证即可完成检测；之后这个 IP 就进库了，接口可直接返回。需要长期查新 IP 时，申请免费 100 次/日 Key：https://ipure.dev/docs/api#request-api-key ，用 `X-API-Key: <key>` 发送；不要把 Key 写进日志或仓库。
 - 不要用 `refresh=1`，它一定要求浏览器验证。
 - `400` → 不是合法的 IP 地址。
 

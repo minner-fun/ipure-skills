@@ -1,12 +1,12 @@
 ---
 name: ip-purity-check
-description: Check how "clean" an IP address is before using it — purity score (0-100), residential vs datacenter, native vs broadcast, proxy / VPN / Tor detection (with the VPN operator when known), public blocklists, abuse and attack history, and per-scenario suitability for AI services (ChatGPT, Claude, Gemini), social platform sign-up (X, Discord, Telegram), streaming, gaming platforms, cross-border e-commerce and email sending. Use when the user asks whether an IP or proxy is clean, safe to use, residential, a VPN or datacenter IP, why an IP keeps triggering captchas or risk control, which of several proxy IPs is best, or before an agent runs a network-sensitive task through its current egress IP. Powered by the free IPure API (ipure.dev), no API key required.
+description: Check how "clean" an IP address is before using it — purity score (0-100), residential vs datacenter, native vs broadcast, proxy / VPN / Tor detection (with the VPN operator when known), public blocklists, abuse and attack history, and per-scenario suitability for AI services (ChatGPT, Claude, Gemini), social platform sign-up (X, Discord, Telegram), streaming, gaming platforms, cross-border e-commerce and email sending. Use when the user asks whether an IP or proxy is clean, safe to use, residential, a VPN or datacenter IP, why an IP keeps triggering captchas or risk control, which of several proxy IPs is best, or before an agent runs a network-sensitive task through its current egress IP. Powered by the free IPure API (ipure.dev): stored reports need no key; new IPs can use a free 100/day key.
 license: MIT
 ---
 
 # IP purity check (IPure)
 
-IPure (https://ipure.dev) aggregates RDAP, BGP, cloud provider ranges, DNSBLs, the Tor exit list and commercial risk databases into one explainable report: every point deducted is traceable to a specific signal and data source. The API is free and needs no key.
+IPure (https://ipure.dev) aggregates RDAP, BGP, cloud provider ranges, DNSBLs, the Tor exit list and commercial risk databases into one explainable report: every point deducted is traceable to a specific signal and data source. Stored reports are free and need no key; for new IPs or recurring checks, use the free 100/day key at https://ipure.dev/docs/api#request-api-key.
 
 ## When to use this skill
 
@@ -101,7 +101,7 @@ Call the API once per IP (pause about a second between calls), then present a ta
 - 30 requests per minute per client. `429` → wait for `Retry-After`.
 - IPs already in IPure's database (thousands, including most well-known addresses) return instantly and free of any limit beyond the rate limit.
 - An IP **not yet in the database** triggers a live lookup. Unverified clients get 5 of those per source IP per day (remaining count in the `x-open-budget-remaining` response header).
-- `403` with `code: "verification_required"` means that allowance is used up. The response includes `reportUrl`: ask the user to open it in a browser, which runs the check after a one-click human verification. After that the IP is in the database and the API returns it directly.
+- `403` with `code: "verification_required"` means the anonymous allowance is used up. For one-off checks, the response includes `reportUrl`: ask the user to open it in a browser, which runs the check after a one-click human verification. After that the IP is in the database and the API returns it directly. For recurring new-IP checks, request a free key (100/UTC day) at https://ipure.dev/docs/api#request-api-key and send it as `X-API-Key: <key>`; never put the key in logs or a repository.
 - Do not use `refresh=1`; it always requires browser verification.
 - `400` → not a valid IP address.
 

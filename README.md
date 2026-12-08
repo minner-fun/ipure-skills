@@ -4,7 +4,7 @@ Agent Skills that teach Claude Code, Codex CLI and other skill-aware agents to a
 
 > **Is this IP clean enough for what I'm about to do?**
 
-They call the free [IPure](https://ipure.dev) API — no key, no sign-up — and turn the result into an answer a person can act on: a 0-100 purity score, residential vs datacenter, native vs broadcast, proxy / VPN / Tor detection (with the VPN operator when known), blocklists, abuse and attack history, and per-scenario suitability for **AI services, social sign-up, streaming, gaming platforms, cross-border e-commerce and email**. Every deducted point is traceable to a signal and a data source, and the skill always states what an IP check *cannot* tell you.
+They call the free [IPure](https://ipure.dev) API — no key for stored reports, and a free 100/day key when you need to check new IPs — and turn the result into an answer a person can act on: a 0-100 purity score, residential vs datacenter, native vs broadcast, proxy / VPN / Tor detection (with the VPN operator when known), blocklists, abuse and attack history, and per-scenario suitability for **AI services, social sign-up, streaming, gaming platforms, cross-border e-commerce and email**. Every deducted point is traceable to a signal and a data source, and the skill always states what an IP check *cannot* tell you.
 
 [中文说明](#中文说明)
 
@@ -17,7 +17,7 @@ They call the free [IPure](https://ipure.dev) API — no key, no sign-up — and
 
 ## MCP server
 
-The same checks are available as a hosted MCP server at `https://ipure.dev/mcp` (Streamable HTTP, no key). It exposes three tools:
+The same checks are available as a hosted MCP server at `https://ipure.dev/mcp` (Streamable HTTP; stored reports are anonymous, and a free key covers new IPs). It exposes three tools:
 
 - `inspect_ip` — score, type, flags, blocklists, top signals, scenarios and unknowns for one IP
 - `assess_ip_for_use_case` — whether one IP fits AI services, social sign-up, streaming, gaming, e-commerce or email
@@ -108,7 +108,7 @@ Every report exists in three shapes and two languages: `/en/ip/{ip}` (web page),
 
 ## Limits
 
-Free, no API key. 30 requests per minute per client. IPs already in IPure's database return instantly; an IP that is not yet in the database triggers a live lookup, and unverified clients get 5 of those per source IP per day. When that runs out the API returns `403 verification_required` with a `reportUrl` — open it in a browser once and the IP is in the database from then on. Looking up your own egress IP (`/api/lookup` with no `ip`) never needs verification. Please do not bulk-scan ranges.
+Stored reports are free and need no key. New IPs get 5 live lookups per source IP per day without verification; for recurring new-IP checks, request a free key (100/UTC day) at https://ipure.dev/docs/api#request-api-key. Send it as `X-API-Key: <key>` or `Authorization: Bearer <key>`. 30 requests per minute per client. When the anonymous allowance runs out the API returns `403 verification_required` with a `reportUrl` — open it in a browser once and the IP is in the database from then on. Looking up your own egress IP (`/api/lookup` with no `ip`) never needs verification. Please do not bulk-scan ranges.
 
 ## Honest boundaries
 
@@ -116,7 +116,7 @@ An IP check describes IP-level risk from public and partner data at query time. 
 
 ## 中文说明
 
-这是给 AI Agent 用的「IP 纯净度检测」技能，支持 Claude Code、Codex CLI 等能读取 `SKILL.md` 的 Agent。它调用免费的 [IPure](https://ipure.dev) 接口（无需 key、无需注册），回答一个问题：**这个 IP 拿去做我要做的事，够不够干净？**
+这是给 AI Agent 用的「IP 纯净度检测」技能，支持 Claude Code、Codex CLI 等能读取 `SKILL.md` 的 Agent。它调用免费的 [IPure](https://ipure.dev) 接口（已收录报告无需 key；查新 IP 可申请免费 Key），回答一个问题：**这个 IP 拿去做我要做的事，够不够干净？**
 
 返回 0-100 纯净度评分、住宅 / 机房识别、原生 / 广播判定、代理 / VPN / Tor 判定（已知商业 VPN 给出运营商）、黑名单、滥用与攻击记录，以及 AI 服务、社交平台注册、流媒体、游戏平台、跨境电商、邮件发送六个场景各自的适用性。每一分的扣分依据和数据来源都可追溯，并且每次都会说明「仅凭 IP 无法判断的事」。
 
